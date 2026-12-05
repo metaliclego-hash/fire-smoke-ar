@@ -64,7 +64,7 @@
 
   <div class="stage">
     <model-viewer id="mv"
-      src="out/fire.glb?v=1" ios-src="out/fire.usdz?v=1" alt="高さ1.5mの炎"
+      src="out/fire.glb?v=2" ios-src="out/fire.usdz?v=2" alt="高さ1.5mの炎"
       ar ar-modes="quick-look scene-viewer webxr" ar-placement="floor" ar-scale="fixed"
       autoplay camera-controls disable-pan disable-zoom
       camera-orbit="20deg 80deg auto" field-of-view="30deg"
@@ -88,7 +88,7 @@
 
 <script type="module">
   const mv = document.getElementById('mv');
-  const V = 1;   // モデルを更新したら上げる（スマホのキャッシュ対策）
+  const V = 2;   // モデルを更新したら上げる（スマホのキャッシュ対策）
   const modes = {
     fire: {
       alt: '高さ1.5mの炎',

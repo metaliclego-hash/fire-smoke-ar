@@ -523,13 +523,33 @@ def check_fire_height(sc):
     print(f'  炎: 高さの変化 最大 {worst * 1000:.3f} mm / 最高点 {top:.3f} m')
 
 
+def add_back_faces(sc):
+    """両面表示の設定(doubleSided)に頼らず、裏向きの面を実際に足す。
+    AR Quick Look は doubleSided が効かないことがあり、煙の層を下から見上げると消えていた。
+    頂点も複製するのは、表裏で頂点を共有すると法線が打ち消し合ってライティングが崩れるため。"""
+    for m in sc['meshes']:
+        if not sc['mats'][m['mat']]['double']:
+            continue
+        n = len(m['pts'])
+        m['pts'] = np.concatenate([m['pts'], m['pts']])
+        m['uv'] = np.concatenate([m['uv'], m['uv']])
+        m['faces'] = np.concatenate([m['faces'], m['faces'][:, ::-1] + n])
+        if 'joints' in m:
+            m['joints'] = np.concatenate([m['joints'], m['joints']])
+            m['weights'] = np.concatenate([m['weights'], m['weights']])
+    for mt in sc['mats']:
+        mt['double'] = False
+    return sc
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     fire = build_fire()
     check_fire_height(fire)
+    add_back_faces(fire)
     write_glb(os.path.join(OUT, 'fire.glb'), fire)
     write_usdz(os.path.join(OUT, 'fire.usdz'), fire)
-    smoke = build_smoke()
+    smoke = add_back_faces(build_smoke())
     write_glb(os.path.join(OUT, 'smoke.glb'), smoke)
     write_usdz(os.path.join(OUT, 'smoke.usdz'), smoke)
 
