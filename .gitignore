@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+# テクスチャ確認用（tools/build_models.py で再生成できる）
+out/*_preview.png
